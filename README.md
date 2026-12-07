@@ -136,7 +136,16 @@ Developed on Windows with Python 3.14.
 ```
 
 ## How this was built
-Built with Claude Code. I made the product calls, such as the north star, definitions, priorities and test choices. The AI wrote the analysis code and drafted the documents, made the remaining design calls near the end, labelled the review comments, and wrote the AI analyst's test questions. The working rules it followed are in [CLAUDE.md](CLAUDE.md).
+Built with Claude Code. I owned the product decisions; the AI wrote the SQL and Python, ran the analyses and proposed options, and I decided what to keep, what to change and what to ship. The calls that shaped the project:
+
+- **Definitions:** late means after the promised *day*, not timestamp; repeat means a later order within 180 days, which ignores same-day orders and gives everyone the same window (3.1% → 2.0%).
+- **Metrics:** "good order" rate as the north star, with promised delivery time and non-delivery rate as guardrails against gaming it.
+- **Reframing:** dropped "fix lateness to bring customers back" once the cohorts showed good first orders barely differ in repeat rate.
+- **Sellers:** judge them on handover deadlines and on-time-order reviews, which persist and which I judge sellers can control, not on lateness, which mostly builds up in transit.
+- **Priorities:** missing-item fix as the quick win, lateness fixes alongside.
+- **Test design:** primary analysis on truly late orders, after the simulation showed the first design would be underpowered if only late parcels benefit.
+
+The AI also labelled the review comments (I spot-checked them) and wrote the analyst's test questions (five gold answers were cross-checked against earlier results, two recomputed independently). Its working rules are in [CLAUDE.md](CLAUDE.md).
 
 ## Next
 - AI analyst: compare a stronger model on the same 30 questions, and add questions from real users.

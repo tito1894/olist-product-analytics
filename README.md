@@ -120,7 +120,9 @@ Developed on Windows with Python 3.14.
    .venv\Scripts\python comment_sample.py --summary
    .venv\Scripts\python ab_design.py
    .venv\Scripts\python simulate_ab.py
+   .venv\Scripts\python eval\recompute_check.py
    ```
+   The last one recomputes two of the AI analyst's reference answers from the raw CSVs, without DuckDB.
 4. AI analyst: install [Ollama](https://ollama.com), then:
    ```powershell
    ollama pull qwen2.5-coder:7b

@@ -70,6 +70,7 @@ Developed on Windows with Python 3.14.
    .venv\Scripts\python sellers.py
    .venv\Scripts\python comment_sample.py --summary
    .venv\Scripts\python ab_design.py
+   .venv\Scripts\python simulate_ab.py
    ```
 
 ## How this was built

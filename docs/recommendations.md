@@ -102,6 +102,27 @@ Baseline 43.1% of 1–2 star reviews; two-proportion z-test.
 - Report orders that arrived on time separately: a false alarm could itself cause annoyance.
 - Ship if the 1–2 star share is lower with a 95% interval excluding zero, non-delivery is not clearly higher, and on-time orders are not clearly worse.
 
+### Simulation of the planned analysis
+**This is a simulation, not an experiment.** Review outcomes are random draws from an effect we assume. It checks how the analysis behaves and says nothing about whether the alert works.
+
+Each run randomises 3,100 orders 50/50 and applies a two-proportion test; each scenario is repeated 1,000 times.
+
+| Baseline 1–2 star share | Assumed truth | Runs with p < 0.05 | What that rate is |
+|---|---|---|---|
+| 43.1% (all orders entering) | 5-point drop | 81.8% | Power |
+| 43.1% | No effect | 4.0% | False-positive rate |
+| 62.4% (late orders) | 5-point drop | 79.7% | Power |
+| 62.4% | No effect | 4.7% | False-positive rate |
+| 43.1% | 5-point drop for late parcels only (2.6 points overall) | **33.1%** | Power |
+
+- Power and false-positive rate are close to the planned 80% and 5%.
+- **A single test can miss a real effect.** The first 62.4% run with a true 5-point drop estimated −2.9 points (95% CI −6.4 to +0.6, p = 0.10). The first no-effect run gave +2.1 points (95% CI −1.4 to +5.5, p = 0.24).
+- **Main risk: dilution.** The 3,100 orders are enough only if the drop is 5 points across everyone entering. About half of entries are false alarms, so if only late parcels benefit, they need a drop of nearly 10 points to produce that.
+
+The 62.4% rows show late orders alone. The test cannot select them, because lateness is not known when an order enters.
+
+Reproduce with `.venv\Scripts\python simulate_ab.py`.
+
 ### Limits of the design
 - **Non-delivery is a weak guardrail at this size:** it can only reliably detect a rise of about 3 points.
 - **Promised delivery time cannot be moved by the alert**, because it is set before entry. It serves as a check that the groups are balanced.

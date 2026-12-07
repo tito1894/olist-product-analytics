@@ -1,6 +1,6 @@
 # Olist product analytics: what should the team fix first?
 
-A product analysis of about 99k orders (2016–2018) from Olist, a Brazilian marketplace, using SQL (DuckDB) and Python.
+A product analysis of about 99k orders (2016–2018) from Olist, a Brazilian marketplace, using SQL (DuckDB) and Python, plus a small [AI analyst](#ai-analyst) with guardrails and a measured accuracy.
 
 ## Decision
 **Fix partial-delivery visibility first as a quick win, and run the lateness fixes alongside it.**
@@ -42,6 +42,38 @@ Full user stories, acceptance criteria and test design: [docs/recommendations.md
 - **Seller lateness persists only weakly; missed handovers persist strongly** (21.7% vs 6.4% the next year).
 - **Good first orders go with only slightly higher repeat** (+0.23 points; significant at 90 days, not at 180).
 
+## AI analyst
+Ask a question in plain English; a local model (`qwen2.5-coder:7b` through Ollama) writes the SQL.
+
+```powershell
+.venv\Scripts\python analyst.py "How many orders have the status shipped?"
+```
+
+**Guardrails.** The model's SQL is treated as untrusted:
+- The database is opened read-only, with file and network access switched off.
+- Only a single `SELECT` or `WITH` query runs. Anything else is refused.
+- Only the nine Olist tables can be queried, with no table functions.
+- Results are capped at 200 rows and queries are stopped after 30 seconds.
+- A failing query gets one retry, then a clear message.
+
+**Accuracy: 17 of 30 correct.** 30 business questions with reference SQL ([questions](eval/questions.json), [results](eval/results/ollama_qwen2.5-coder_7b.json)), graded by comparing result sets, not SQL text.
+
+| Level | Correct |
+|---|---|
+| Easy (mostly one table) | 10 / 10 |
+| Medium (joins, aggregation per order) | 5 / 10 |
+| Hard (team definitions, several steps) | 2 / 10 |
+
+**Where it fails**
+- **Counting the wrong thing:** payment rows or items where the question asks about orders; `customer_id` (one per order) where it means a person.
+- **Skipping a definition it was given**, such as using one review per order.
+- **Wrong joins and columns**, and DuckDB date functions it gets wrong.
+- **A retry can hide the error.** Asked about a seller shipping deadline, it first used a column from a table it had not joined, then swapped in the delivery date and returned 0.48% instead of 9.04%.
+
+**Most failures are silent:** 11 of the 13 returned an answer that looks plausible, and only 2 ended in an error message. Retries rescued 1 of 6 failing first attempts. **Use it to draft SQL that someone checks, not to answer questions unsupervised.**
+
+How far to trust the score: it is a single run on 30 questions, with no prompt tuning against them. The questions and reference SQL were written by an AI model, not drawn from real users. One answer counted as wrong had the right month and value in the wrong date format.
+
 ## Limits
 - **No experiment was run.** The A/B test is a design.
 - **Associations, not causes.** The data is observational.
@@ -72,10 +104,17 @@ Developed on Windows with Python 3.14.
    .venv\Scripts\python ab_design.py
    .venv\Scripts\python simulate_ab.py
    ```
+4. AI analyst: install [Ollama](https://ollama.com), then:
+   ```powershell
+   ollama pull qwen2.5-coder:7b
+   .venv\Scripts\python eval\run_eval.py
+   .venv\Scripts\python -m unittest discover tests
+   ```
+   The tests use a fake model and a temporary database, so they run without Ollama or the data. Set `ANALYST_MODEL` to change model.
 
 ## How this was built
-Built with Claude Code. I made the product calls, such as the north star, definitions, priorities and test choices. The AI wrote the analysis code and drafted the documents, made the remaining design calls near the end, and labelled the review comments. The working rules it followed are in [CLAUDE.md](CLAUDE.md).
+Built with Claude Code. I made the product calls, such as the north star, definitions, priorities and test choices. The AI wrote the analysis code and drafted the documents, made the remaining design calls near the end, labelled the review comments, and wrote the AI analyst's test questions. The working rules it followed are in [CLAUDE.md](CLAUDE.md).
 
 ## Next
-- **AI analyst (not built):** plain-English questions answered with read-only SQL, with guardrails (SELECT only, row limits, table allowlist) and a 30-question accuracy test.
+- AI analyst: compare a stronger model on the same 30 questions, and add questions from real users.
 - A regression cross-check, and a second labeller for the comments.

@@ -1,0 +1,893 @@
+{
+ "model": "ollama:qwen2.5-coder:7b",
+ "date": "2026-12-07",
+ "correct": 17,
+ "total": 30,
+ "by_level": {
+  "easy": [
+   10,
+   10
+  ],
+  "medium": [
+   5,
+   10
+  ],
+  "hard": [
+   2,
+   10
+  ]
+ },
+ "no_answer": 2,
+ "wrong_result": 11,
+ "needed_retry": 6,
+ "results": [
+  {
+   "id": 1,
+   "level": "easy",
+   "question": "How many orders are there in total?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(order_id) AS total_orders\nFROM orders;",
+     "error": null
+    }
+   ],
+   "seconds": 132.8,
+   "gold_rows": [
+    [
+     99441
+    ]
+   ],
+   "answer_rows": [
+    [
+     99441
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "level": "easy",
+   "question": "How many different people have placed an order?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_unique_id) AS distinct_customers\nFROM orders\nJOIN customers ON orders.customer_id = customers.customer_id;",
+     "error": null
+    }
+   ],
+   "seconds": 2.8,
+   "gold_rows": [
+    [
+     96096
+    ]
+   ],
+   "answer_rows": [
+    [
+     96096
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "level": "easy",
+   "question": "How many sellers are there?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT seller_id) AS number_of_sellers\nFROM sellers;",
+     "error": null
+    }
+   ],
+   "seconds": 2.6,
+   "gold_rows": [
+    [
+     3095
+    ]
+   ],
+   "answer_rows": [
+    [
+     3095
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "level": "easy",
+   "question": "How many orders have the status canceled?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(order_id) AS canceled_orders\nFROM orders\nWHERE order_status = 'canceled';",
+     "error": null
+    }
+   ],
+   "seconds": 2.6,
+   "gold_rows": [
+    [
+     625
+    ]
+   ],
+   "answer_rows": [
+    [
+     625
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "level": "easy",
+   "question": "What is the average review score over every row in the reviews table?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT AVG(review_score) AS average_review_score\nFROM order_reviews;",
+     "error": null
+    }
+   ],
+   "seconds": 2.5,
+   "gold_rows": [
+    [
+     4.08642062404257
+    ]
+   ],
+   "answer_rows": [
+    [
+     4.08642062404257
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "level": "easy",
+   "question": "What is the total revenue across all order items?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT SUM(order_items.price) AS total_revenue\nFROM order_items;",
+     "error": null
+    }
+   ],
+   "seconds": 2.5,
+   "gold_rows": [
+    [
+     13591643.70001419
+    ]
+   ],
+   "answer_rows": [
+    [
+     13591643.70001419
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "level": "easy",
+   "question": "How many payment records are there for each payment type? Return payment type, then count.",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT payment_type, COUNT(*) AS payment_count\nFROM order_payments\nGROUP BY payment_type;",
+     "error": null
+    }
+   ],
+   "seconds": 2.6,
+   "gold_rows": [
+    [
+     "boleto",
+     19784
+    ],
+    [
+     "voucher",
+     5775
+    ],
+    [
+     "debit_card",
+     1529
+    ],
+    [
+     "not_defined",
+     3
+    ],
+    [
+     "credit_card",
+     76795
+    ]
+   ],
+   "answer_rows": [
+    [
+     "boleto",
+     19784
+    ],
+    [
+     "voucher",
+     5775
+    ],
+    [
+     "debit_card",
+     1529
+    ],
+    [
+     "not_defined",
+     3
+    ],
+    [
+     "credit_card",
+     76795
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "level": "easy",
+   "question": "How many orders were purchased in 2017?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(order_id) AS orders_purchased_in_2017\nFROM orders\nWHERE order_purchase_timestamp::DATE BETWEEN '2017-01-01' AND '2017-12-31';",
+     "error": null
+    }
+   ],
+   "seconds": 3.1,
+   "gold_rows": [
+    [
+     45101
+    ]
+   ],
+   "answer_rows": [
+    [
+     45101
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "level": "easy",
+   "question": "What is the average freight value per order item?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT AVG(freight_value) AS average_freight_value\nFROM order_items;",
+     "error": null
+    }
+   ],
+   "seconds": 2.5,
+   "gold_rows": [
+    [
+     19.99031992898562
+    ]
+   ],
+   "answer_rows": [
+    [
+     19.99031992898562
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "level": "easy",
+   "question": "Which 3 states have the most sellers? Return state, then number of sellers, largest first.",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT seller_state, COUNT(seller_id) AS num_sellers\nFROM sellers\nGROUP BY seller_state\nORDER BY num_sellers DESC\nLIMIT 3;",
+     "error": null
+    }
+   ],
+   "seconds": 2.8,
+   "gold_rows": [
+    [
+     "SP",
+     1849
+    ],
+    [
+     "PR",
+     349
+    ],
+    [
+     "MG",
+     244
+    ]
+   ],
+   "answer_rows": [
+    [
+     "SP",
+     1849
+    ],
+    [
+     "PR",
+     349
+    ],
+    [
+     "MG",
+     244
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "level": "medium",
+   "question": "What percentage of delivered orders arrived late?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT \n    ROUND(SUM(CASE WHEN order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE THEN 1 ELSE 0 END) * 100.0 / COUNT(order_id), 2) AS late_order_percentage\nFROM \n    orders\nWHERE \n    order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;",
+     "error": null
+    }
+   ],
+   "seconds": 3.5,
+   "gold_rows": [
+    [
+     6.7730900798175595
+    ]
+   ],
+   "answer_rows": [
+    [
+     6.77
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "level": "medium",
+   "question": "For delivered orders, what is the average number of calendar days between the purchase date and the delivery date?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT AVG(order_delivered_customer_date::DATE - order_purchase_timestamp::DATE) AS avg_delivery_days\nFROM orders\nWHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;",
+     "error": null
+    }
+   ],
+   "seconds": 2.9,
+   "gold_rows": [
+    [
+     12.496848761272934
+    ]
+   ],
+   "answer_rows": [
+    [
+     12.496848761272934
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "level": "medium",
+   "question": "What are the top 5 product categories by revenue? Return the English category name, then revenue, largest first.",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT \n    p.product_category_name_english,\n    SUM(oi.price) AS revenue\nFROM \n    products p\nJOIN \n    order_items oi ON p.product_id = oi.product_id\nJOIN \n    order_reviews r ON oi.order_id = r.order_id\nWHERE \n    r.review_answer_timestamp IS NOT NULL\nGROUP BY \n    p.product_category_name_english\nORDER BY \n    revenue DESC\nLIMIT 5;",
+     "error": "Binder Error: Table \"p\" does not have a column named \"product_category_name_english\"\n\nCandidate bindings: : \"product_category_name\"\n\nLINE 14:     p.product_category_name_english\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "SELECT \n    pct.product_category_name_english,\n    SUM(oi.price) AS revenue\nFROM \n    products p\nJOIN \n    order_items oi ON p.product_id = oi.product_id\nJOIN \n    order_reviews r ON oi.order_id = r.order_id\nJOIN \n    product_category_name_translation pct ON p.product_category_name = pct.product_category_name\nWHERE \n    r.review_answer_timestamp IS NOT NULL\nGROUP BY \n    pct.product_category_name_english\nORDER BY \n    revenue DESC\nLIMIT 5;",
+     "error": null
+    }
+   ],
+   "seconds": 7.6,
+   "gold_rows": [
+    [
+     "health_beauty",
+     1258681.3399999682
+    ],
+    [
+     "watches_gifts",
+     1205005.6799999995
+    ],
+    [
+     "bed_bath_table",
+     1036988.6800000712
+    ],
+    [
+     "sports_leisure",
+     988048.9700000401
+    ],
+    [
+     "computers_accessories",
+     911954.3200000388
+    ]
+   ],
+   "answer_rows": [
+    [
+     "health_beauty",
+     1252404.849999969
+    ],
+    [
+     "watches_gifts",
+     1197565.480000001
+    ],
+    [
+     "bed_bath_table",
+     1040140.3100000711
+    ],
+    [
+     "sports_leisure",
+     986848.9200000404
+    ],
+    [
+     "computers_accessories",
+     914579.3900000389
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "level": "medium",
+   "question": "Which month of 2017 had the most orders? Return the month number (1-12), then the number of orders.",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT \n    EXTRACT(MONTH FROM orders.order_purchase_timestamp) AS month_number,\n    COUNT(orders.order_id) AS number_of_orders\nFROM \n    orders\nWHERE \n    EXTRACT(YEAR FROM orders.order_purchase_timestamp) = 2017\nGROUP BY \n    month_number\nORDER BY \n    number_of_orders DESC\nLIMIT 1;",
+     "error": null
+    }
+   ],
+   "seconds": 3.5,
+   "gold_rows": [
+    [
+     11,
+     7544
+    ]
+   ],
+   "answer_rows": [
+    [
+     11,
+     7544
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "level": "medium",
+   "question": "How many orders contain items from more than one seller?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(order_id) AS orders_with_multiple_sellers\nFROM order_items\nGROUP BY order_id\nHAVING COUNT(DISTINCT seller_id) > 1;",
+     "error": null
+    }
+   ],
+   "seconds": 2.9,
+   "gold_rows": [
+    [
+     1278
+    ]
+   ],
+   "answer_rows": [
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ],
+    [
+     2
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "level": "medium",
+   "question": "What is the average total amount paid per order, over orders that have a payment record?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT AVG(order_payments.payment_value) AS average_total_amount_paid\nFROM order_payments;",
+     "error": null
+    }
+   ],
+   "seconds": 2.6,
+   "gold_rows": [
+    [
+     160.99026669348248
+    ]
+   ],
+   "answer_rows": [
+    [
+     154.10038041698365
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "level": "medium",
+   "question": "Of the orders that have a payment record, what percentage were paid at least partly by boleto?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT \n    ROUND(SUM(CASE WHEN payment_type = 'boleto' THEN 1 ELSE 0 END) * 100.0 / COUNT(order_id), 2) AS percentage_paid_by_boleto\nFROM \n    order_payments;",
+     "error": null
+    }
+   ],
+   "seconds": 3.1,
+   "gold_rows": [
+    [
+     19.89541432019308
+    ]
+   ],
+   "answer_rows": [
+    [
+     19.04
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "level": "medium",
+   "question": "How many rows in the reviews table have a score of 1 or 2 and include a written comment message?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(*)\nFROM order_reviews\nWHERE review_score IN (1, 2) AND review_comment_message IS NOT NULL;",
+     "error": null
+    }
+   ],
+   "seconds": 2.7,
+   "gold_rows": [
+    [
+     10890
+    ]
+   ],
+   "answer_rows": [
+    [
+     10890
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "level": "medium",
+   "question": "Which 5 customer states have the most different people? Return state, then number of people, largest first.",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT \n    customer_state, \n    COUNT(DISTINCT customer_unique_id) AS num_people\nFROM \n    customers\nGROUP BY \n    customer_state\nORDER BY \n    num_people DESC\nLIMIT 5;",
+     "error": null
+    }
+   ],
+   "seconds": 2.9,
+   "gold_rows": [
+    [
+     "SP",
+     40302
+    ],
+    [
+     "RJ",
+     12384
+    ],
+    [
+     "MG",
+     11259
+    ],
+    [
+     "RS",
+     5277
+    ],
+    [
+     "PR",
+     4882
+    ]
+   ],
+   "answer_rows": [
+    [
+     "SP",
+     40302
+    ],
+    [
+     "RJ",
+     12384
+    ],
+    [
+     "MG",
+     11259
+    ],
+    [
+     "RS",
+     5277
+    ],
+    [
+     "PR",
+     4882
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "level": "medium",
+   "question": "How many people have placed more than one order?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT COUNT(DISTINCT customer_id) AS repeat_customers\nFROM orders\nWHERE order_purchase_timestamp >= '2017-01-01' AND order_purchase_timestamp <= '2018-08-31';",
+     "error": null
+    }
+   ],
+   "seconds": 3.1,
+   "gold_rows": [
+    [
+     2997
+    ]
+   ],
+   "answer_rows": [
+    [
+     99091
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "level": "hard",
+   "question": "What is the average review score of late delivered orders and of on-time delivered orders? Return one row: late average, then on-time average.",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "SELECT \n    AVG(CASE WHEN order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE THEN review_score ELSE NULL END) AS late_average,\n    AVG(CASE WHEN order_delivered_customer_date::DATE <= order_estimated_delivery_date::DATE THEN review_score ELSE NULL END) AS on_time_average\nFROM \n    orders\nJOIN \n    order_reviews ON orders.order_id = order_reviews.order_id\nWHERE \n    order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL;",
+     "error": null
+    }
+   ],
+   "seconds": 3.8,
+   "gold_rows": [
+    [
+     2.270490518727472,
+     4.290386055923885
+    ]
+   ],
+   "answer_rows": [
+    [
+     2.271025120923701,
+     4.289980432268967
+    ]
+   ]
+  },
+  {
+   "id": 22,
+   "level": "hard",
+   "question": "What is the good order rate?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "WITH delivered_orders AS (\n    SELECT \n        o.order_id,\n        o.order_purchase_timestamp,\n        o.order_delivered_customer_date,\n        o.order_estimated_delivery_date,\n        r.review_score\n    FROM \n        orders o\n    LEFT JOIN \n        order_reviews r ON o.order_id = r.order_id\n    WHERE \n        o.order_status = 'delivered' \n        AND o.order_delivered_customer_date IS NOT NULL\n),\ngood_orders AS (\n    SELECT \n        order_id\n    FROM \n        delivered_orders\n    WHERE \n        order_delivered_customer_date::DATE <= order_estimated_delivery_date::DATE\n        AND review_score IN (4, 5)\n)\nSELECT \n    (COUNT(good_orders.order_id) * 100.0 / COUNT(delivered_orders.order_id)) AS good_order_rate\nFROM \n    delivered_orders\nLEFT JOIN \n    good_orders ON delivered_orders.order_id = good_orders.order_id;",
+     "error": null
+    }
+   ],
+   "seconds": 5.1,
+   "gold_rows": [
+    [
+     77.15394890632827
+    ]
+   ],
+   "answer_rows": [
+    [
+     76.9024465144846
+    ]
+   ]
+  },
+  {
+   "id": 23,
+   "level": "hard",
+   "question": "What is the repeat rate within 180 days?",
+   "outcome": "no answer",
+   "attempts": [
+    {
+     "sql": "WITH first_orders AS (\n    SELECT\n        customer_id,\n        MIN(order_purchase_timestamp) AS first_order_date\n    FROM\n        orders\n    WHERE\n        order_purchase_timestamp >= '2017-01-01' AND order_purchase_timestamp <= '2018-08-31'\n    GROUP BY\n        customer_id\n),\nrepeat_customers AS (\n    SELECT\n        customer_id\n    FROM\n        first_orders\n    WHERE\n        EXISTS (\n            SELECT 1\n            FROM orders o2\n            WHERE\n                o2.customer_id = first_orders.customer_id\n                AND o2.order_purchase_timestamp > first_orders.first_order_date\n                AND o2.order_purchase_timestamp <= DATE_ADD('day', 180, first_orders.first_order_date)\n        )\n)\nSELECT\n    (COUNT(repeat_customers.customer_id) * 100.0 / COUNT(first_orders.customer_id)) AS repeat_rate\nFROM\n    first_orders\nLEFT JOIN\n    repeat_customers ON first_orders.customer_id = repeat_customers.customer_id;",
+     "error": "Binder Error: Macro date_add() does not support the supplied arguments. You might need to add explicit type casts.\nCandidate macros:\n\tdate_add(date, interval)\n\nLINE 25:                 AND o2.order_purchase_timestamp <= DATE_ADD('day', 180, first_orders.first_order_date)\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "WITH first_orders AS (\n    SELECT\n        customer_id,\n        MIN(order_purchase_timestamp) AS first_order_date\n    FROM\n        orders\n    WHERE\n        order_purchase_timestamp >= '2017-01-01' AND order_purchase_timestamp <= '2018-08-31'\n    GROUP BY\n        customer_id\n),\nrepeat_customers AS (\n    SELECT\n        customer_id\n    FROM\n        first_orders\n    WHERE\n        EXISTS (\n            SELECT 1\n            FROM orders o2\n            WHERE\n                o2.customer_id = first_orders.customer_id\n                AND o2.order_purchase_timestamp > first_orders.first_order_date\n                AND o2.order_purchase_timestamp <= DATE_ADD('day', 180, CAST(first_orders.first_order_date AS DATE))\n        )\n)\nSELECT\n    (COUNT(repeat_customers.customer_id) * 100.0 / COUNT(first_orders.customer_id)) AS repeat_rate\nFROM\n    first_orders\nLEFT JOIN\n    repeat_customers ON first_orders.customer_id = repeat_customers.customer_id;",
+     "error": "Binder Error: Macro date_add() does not support the supplied arguments. You might need to add explicit type casts.\nCandidate macros:\n\tdate_add(date, interval)\n\nLINE 25:                 AND o2.order_purchase_timestamp <= DATE_ADD('day', 180, CAST(first_orders.first_order_date...\n                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    }
+   ],
+   "seconds": 11.2,
+   "gold_rows": [
+    [
+     2.0072584667778943
+    ]
+   ],
+   "answer_rows": []
+  },
+  {
+   "id": 24,
+   "level": "hard",
+   "question": "Among customer states with at least 500 delivered orders, which has the highest percentage of late deliveries? Return state, then percentage.",
+   "outcome": "no answer",
+   "attempts": [
+    {
+     "sql": "WITH delivered_orders AS (\n    SELECT \n        o.customer_state,\n        o.order_delivered_customer_date,\n        o.order_estimated_delivery_date\n    FROM \n        orders o\n    WHERE \n        o.order_status = 'delivered' \n        AND o.order_delivered_customer_date IS NOT NULL\n),\nlate_deliveries AS (\n    SELECT \n        customer_state,\n        COUNT(*) AS late_count\n    FROM \n        delivered_orders\n    WHERE \n        order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE\n    GROUP BY \n        customer_state\n),\ntotal_deliveries AS (\n    SELECT \n        customer_state,\n        COUNT(*) AS total_count\n    FROM \n        delivered_orders\n    GROUP BY \n        customer_state\n),\nlate_percentage AS (\n    SELECT \n        ld.customer_state,\n        (ld.late_count::FLOAT / td.total_count) * 100 AS late_percentage\n    FROM \n        late_deliveries ld\n    JOIN \n        total_deliveries td ON ld.customer_state = td.customer_state\n)\nSELECT \n    customer_state,\n    late_percentage\nFROM \n    late_percentage\nWHERE \n    total_count >= 500\nORDER BY \n    late_percentage DESC\nLIMIT 1;",
+     "error": "Binder Error: Table \"o\" does not have a column named \"customer_state\"\n\nCandidate bindings: : \"customer_id\"\n\nLINE 4:         o.customer_state,\n                ^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "WITH delivered_orders AS (\n    SELECT \n        o.customer_state,\n        o.order_delivered_customer_date,\n        o.order_estimated_delivery_date\n    FROM \n        orders o\n    WHERE \n        o.order_status = 'delivered' \n        AND o.order_delivered_customer_date IS NOT NULL\n),\nlate_deliveries AS (\n    SELECT \n        customer_state,\n        COUNT(*) AS late_count\n    FROM \n        delivered_orders\n    WHERE \n        order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE\n    GROUP BY \n        customer_state\n),\ntotal_deliveries AS (\n    SELECT \n        customer_state,\n        COUNT(*) AS total_count\n    FROM \n        delivered_orders\n    GROUP BY \n        customer_state\n),\nlate_percentage AS (\n    SELECT \n        ld.customer_state,\n        (ld.late_count::FLOAT / td.total_count) * 100 AS late_percentage\n    FROM \n        late_deliveries ld\n    JOIN \n        total_deliveries td ON ld.customer_state = td.customer_state\n)\nSELECT \n    customer_state,\n    late_percentage\nFROM \n    late_percentage\nWHERE \n    total_count >= 500\nORDER BY \n    late_percentage DESC\nLIMIT 1;",
+     "error": "Binder Error: Table \"o\" does not have a column named \"customer_state\"\n\nCandidate bindings: : \"customer_id\"\n\nLINE 4:         o.customer_state,\n                ^^^^^^^^^^^^^^^^"
+    }
+   ],
+   "seconds": 12.6,
+   "gold_rows": [
+    [
+     "MA",
+     17.433751743375176
+    ]
+   ],
+   "answer_rows": []
+  },
+  {
+   "id": 25,
+   "level": "hard",
+   "question": "What percentage of the bad reviews on delivered orders come from late orders?",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT \n    ROUND(SUM(CASE WHEN o.order_delivered_customer_date::DATE > o.order_estimated_delivery_date::DATE THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS late_bad_review_rate\nFROM \n    orders o\nJOIN \n    order_reviews r ON o.order_id = r.order_id\nWHERE \n    o.order_status = 'delivered' \n    AND r.review_score IN (1, 2);",
+     "error": null
+    }
+   ],
+   "seconds": 3.7,
+   "gold_rows": [
+    [
+     32.45599739243807
+    ]
+   ],
+   "answer_rows": [
+    [
+     32.4
+    ]
+   ]
+  },
+  {
+   "id": 26,
+   "level": "hard",
+   "question": "For what percentage of delivered orders did the carrier receive the parcel after the shipping limit date? Use each order's earliest shipping limit date and compare exact timestamps. Ignore orders with no carrier date.",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "SELECT \n    ROUND(SUM(CASE WHEN order_delivered_carrier_date > shipping_limit_date THEN 1 ELSE 0 END) * 100.0 / COUNT(order_id), 2) AS late_delivery_rate\nFROM \n    orders\nWHERE \n    order_status = 'delivered' \n    AND order_delivered_carrier_date IS NOT NULL;",
+     "error": "Binder Error: Referenced column \"shipping_limit_date\" not found in FROM clause!\nCandidate bindings: \"order_estimated_delivery_date\", \"order_purchase_timestamp\", \"customer_id\", \"order_approved_at\"\n\nLINE 3:     ROUND(SUM(CASE WHEN order_delivered_carrier_date > shipping_limit_date THEN 1 ELSE 0 END) * 100.0 / COUNT(orde...\n                                                               ^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "SELECT \n    ROUND(SUM(CASE WHEN order_delivered_carrier_date > order_estimated_delivery_date THEN 1 ELSE 0 END) * 100.0 / COUNT(order_id), 2) AS late_delivery_rate\nFROM \n    orders\nWHERE \n    order_status = 'delivered' \n    AND order_delivered_carrier_date IS NOT NULL;",
+     "error": null
+    }
+   ],
+   "seconds": 6.9,
+   "gold_rows": [
+    [
+     9.042283013195949
+    ]
+   ],
+   "answer_rows": [
+    [
+     0.48
+    ]
+   ]
+  },
+  {
+   "id": 27,
+   "level": "hard",
+   "question": "Among on-time delivered orders, what percentage have a bad review for orders with one item, and for orders with several items? Only count orders that have a review. Return one row: one-item percentage, then several-item percentage.",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "WITH on_time_delivered_orders AS (\n    SELECT \n        o.order_id,\n        o.order_purchase_timestamp,\n        o.order_delivered_customer_date,\n        o.order_estimated_delivery_date,\n        o.customer_id,\n        oi.order_item_id,\n        oi.price,\n        r.review_score\n    FROM \n        orders o\n    JOIN \n        order_items oi ON o.order_id = oi.order_id\n    LEFT JOIN \n        order_reviews r ON o.order_id = r.order_id AND r.review_answer_timestamp = (\n            SELECT \n                MAX(review_answer_timestamp) \n            FROM \n                order_reviews \n            WHERE \n                order_id = r.order_id\n        )\n    WHERE \n        o.order_status = 'delivered' \n        AND o.order_delivered_customer_date::DATE <= o.order_estimated_delivery_date::DATE\n        AND r.review_score IS NOT NULL\n),\none_item_orders AS (\n    SELECT \n        order_id,\n        review_score\n    FROM \n        on_time_delivered_orders\n    WHERE \n        order_item_id = 1\n),\nseveral_item_orders AS (\n    SELECT \n        order_id,\n        review_score\n    FROM \n        on_time_delivered_orders\n    WHERE \n        order_item_id > 1\n)\nSELECT \n    (SELECT COUNT(*) FROM one_item_orders WHERE review_score IN (1, 2)) * 100.0 / COUNT(*) AS one_item_bad_review_percentage,\n    (SELECT COUNT(*) FROM several_item_orders WHERE review_score IN (1, 2)) * 100.0 / COUNT(*) AS several_item_bad_review_percentage;",
+     "error": null
+    }
+   ],
+   "seconds": 7.6,
+   "gold_rows": [
+    [
+     7.545362965910927,
+     24.59052678176184
+    ]
+   ],
+   "answer_rows": [
+    [
+     828900.0,
+     340900.0
+    ]
+   ]
+  },
+  {
+   "id": 28,
+   "level": "hard",
+   "question": "Among purchase months with at least 1000 delivered orders, which had the highest percentage of late deliveries? Return the month as text in YYYY-MM form, then the percentage.",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "WITH delivered_orders AS (\n    SELECT \n        DATE_TRUNC('month', order_purchase_timestamp) AS purchase_month,\n        COUNT(*) AS total_orders,\n        SUM(CASE WHEN order_delivered_customer_date::DATE > order_estimated_delivery_date::DATE THEN 1 ELSE 0 END) AS late_orders\n    FROM \n        orders\n    WHERE \n        order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL\n    GROUP BY \n        purchase_month\n    HAVING \n        COUNT(*) >= 1000\n),\nlate_percentage AS (\n    SELECT \n        purchase_month,\n        (late_orders::FLOAT / total_orders) * 100 AS late_percentage\n    FROM \n        delivered_orders\n)\nSELECT \n    purchase_month,\n    late_percentage\nFROM \n    late_percentage\nORDER BY \n    late_percentage DESC\nLIMIT 1;",
+     "error": null
+    }
+   ],
+   "seconds": 5.1,
+   "gold_rows": [
+    [
+     "2018-03",
+     18.963301442239043
+    ]
+   ],
+   "answer_rows": [
+    [
+     "2018-03-01",
+     18.963300704956055
+    ]
+   ]
+  },
+  {
+   "id": 29,
+   "level": "hard",
+   "question": "What percentage of total revenue comes from the 10 sellers with the most revenue?",
+   "outcome": "correct",
+   "attempts": [
+    {
+     "sql": "WITH seller_revenue AS (\n    SELECT\n        s.seller_id,\n        SUM(oi.price) AS seller_revenue\n    FROM\n        sellers s\n    JOIN\n        order_items oi ON s.seller_id = oi.seller_id\n    GROUP BY\n        s.seller_id\n),\ntop_sellers AS (\n    SELECT\n        seller_id,\n        seller_revenue\n    FROM\n        seller_revenue\n    ORDER BY\n        seller_revenue DESC\n    LIMIT 10\n),\ntotal_revenue AS (\n    SELECT\n        SUM(seller_revenue) AS total_revenue\n    FROM\n        seller_revenue\n)\nSELECT\n    (SUM(sr.seller_revenue) / tr.total_revenue) * 100 AS percentage\nFROM\n    top_sellers ts\nJOIN\n    seller_revenue sr ON ts.seller_id = sr.seller_id\nCROSS JOIN\n    total_revenue tr;",
+     "error": "Binder Error: column \"total_revenue\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"total_revenue\") if the exact value of \"total_revenue\" is not important.\n\nLINE 30:     (SUM(sr.seller_revenue) / tr.total_revenue) * 100 AS percentage\n                                       ^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "WITH seller_revenue AS (\n    SELECT\n        s.seller_id,\n        SUM(oi.price) AS seller_revenue\n    FROM\n        sellers s\n    JOIN\n        order_items oi ON s.seller_id = oi.seller_id\n    GROUP BY\n        s.seller_id\n),\ntop_sellers AS (\n    SELECT\n        seller_id,\n        seller_revenue\n    FROM\n        seller_revenue\n    ORDER BY\n        seller_revenue DESC\n    LIMIT 10\n),\ntotal_revenue AS (\n    SELECT\n        SUM(seller_revenue) AS total_revenue\n    FROM\n        seller_revenue\n)\nSELECT\n    (SUM(sr.seller_revenue) / ANY_VALUE(tr.total_revenue)) * 100 AS percentage\nFROM\n    top_sellers ts\nJOIN\n    seller_revenue sr ON ts.seller_id = sr.seller_id\nCROSS JOIN\n    total_revenue tr;",
+     "error": null
+    }
+   ],
+   "seconds": 11.0,
+   "gold_rows": [
+    [
+     13.149562918574631
+    ]
+   ],
+   "answer_rows": [
+    [
+     13.14956291857462
+    ]
+   ]
+  },
+  {
+   "id": 30,
+   "level": "hard",
+   "question": "What is the median number of days in carrier transit, from the carrier date to the customer delivery date, for late orders and for on-time orders? Measure exact elapsed time, in days with fractions, and ignore orders where the carrier date is missing or after the delivery date. Return one row: late median, then on-time median.",
+   "outcome": "wrong result",
+   "attempts": [
+    {
+     "sql": "WITH order_delays AS (\n    SELECT\n        order_id,\n        (order_delivered_customer_date - order_delivered_carrier_date) AS delivery_delay\n    FROM\n        orders\n    WHERE\n        order_delivered_customer_date IS NOT NULL\n        AND order_delivered_carrier_date IS NOT NULL\n        AND order_delivered_customer_date > order_delivered_carrier_date\n),\non_time_orders AS (\n    SELECT\n        order_id,\n        (order_delivered_customer_date - order_delivered_carrier_date) AS delivery_delay\n    FROM\n        orders\n    WHERE\n        order_delivered_customer_date IS NOT NULL\n        AND order_delivered_carrier_date IS NOT NULL\n        AND order_delivered_customer_date <= order_estimated_delivery_date\n)\nSELECT\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY delivery_delay) AS late_median,\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY delivery_delay) AS on_time_median\nFROM\n    order_delays\nUNION ALL\nSELECT\n    NULL,\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY delivery_delay) AS on_time_median\nFROM\n    on_time_orders;",
+     "error": "Binder Error: No function matches the given name and argument types 'quantile_cont(INTERVAL, DECIMAL(2,1))'. You might need to add explicit type casts.\n\tCandidate functions:\n\tquantile_cont(x DECIMAL, /, quantile DOUBLE) -> DECIMAL\n\tquantile_cont(x DECIMAL, /, quantile DOUBLE[]) -> DECIMAL\n\tquantile_cont(x TINYINT, /, quantile DOUBLE) -> TINYINT\n\tquantile_cont(x TINYINT, /, quantile DOUBLE[]) -> TINYINT\n\tquantile_cont(x SMALLINT, /, quantile DOUBLE) -> SMALLINT\n\tquantile_cont(x SMALLINT, /, quantile DOUBLE[]) -> SMALLINT\n\tquantile_cont(x INTEGER, /, quantile DOUBLE) -> INTEGER\n\tquantile_cont(x INTEGER, /, quantile DOUBLE[]) -> INTEGER\n\tquantile_cont(x BIGINT, /, quantile DOUBLE) -> BIGINT\n\tquantile_cont(x BIGINT, /, quantile DOUBLE[]) -> BIGINT\n\tquantile_cont(x HUGEINT, /, quantile DOUBLE) -> HUGEINT\n\tquantile_cont(x HUGEINT, /, quantile DOUBLE[]) -> HUGEINT\n\tquantile_cont(x FLOAT, /, quantile DOUBLE) -> FLOAT\n\tquantile_cont(x FLOAT, /, quantile DOUBLE[]) -> FLOAT\n\tquantile_cont(x DOUBLE, /, quantile DOUBLE) -> DOUBLE\n\tquantile_cont(x DOUBLE, /, quantile DOUBLE[]) -> DOUBLE\n\tquantile_cont(x DATE, /, quantile DOUBLE) -> DATE\n\tquantile_cont(x DATE, /, quantile DOUBLE[]) -> DATE\n\tquantile_cont(x TIMESTAMP, /, quantile DOUBLE) -> TIMESTAMP\n\tquantile_cont(x TIMESTAMP, /, quantile DOUBLE[]) -> TIMESTAMP\n\tquantile_cont(x TIME, /, quantile DOUBLE) -> TIME\n\tquantile_cont(x TIME, /, quantile DOUBLE[]) -> TIME\n\tquantile_cont(x TIMESTAMP WITH TIME ZONE, /, quantile DOUBLE) -> TIMESTAMP WITH TIME ZONE\n\tquantile_cont(x TIMESTAMP WITH TIME ZONE, /, quantile DOUBLE[]) -> TIMESTAMP WITH TIME ZONE\n\tquantile_cont(x TIMESTAMPTZ_NS, /, quantile DOUBLE) -> TIMESTAMPTZ_NS\n\tquantile_cont(x TIMESTAMPTZ_NS, /, quantile DOUBLE[]) -> TIMESTAMPTZ_NS\n\tquantile_cont(x TIME WITH TIME ZONE, /, quantile DOUBLE) -> TIME WITH TIME ZONE\n\tquantile_cont(x TIME WITH TIME ZONE, /, quantile DOUBLE[]) -> TIME WITH TIME ZONE\n\n\nLINE 25:     PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY delivery_delay...\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+    },
+    {
+     "sql": "WITH order_delays AS (\n    SELECT\n        order_id,\n        (order_delivered_customer_date - order_delivered_carrier_date) AS delivery_delay\n    FROM\n        orders\n    WHERE\n        order_delivered_customer_date IS NOT NULL\n        AND order_delivered_carrier_date IS NOT NULL\n        AND order_delivered_customer_date > order_delivered_carrier_date\n),\non_time_orders AS (\n    SELECT\n        order_id,\n        (order_delivered_customer_date - order_delivered_carrier_date) AS delivery_delay\n    FROM\n        orders\n    WHERE\n        order_delivered_customer_date IS NOT NULL\n        AND order_delivered_carrier_date IS NOT NULL\n        AND order_delivered_customer_date <= order_estimated_delivery_date\n)\nSELECT\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(DAY FROM delivery_delay)) AS late_median,\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(DAY FROM delivery_delay)) AS on_time_median\nFROM\n    order_delays\nUNION ALL\nSELECT\n    NULL,\n    PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(DAY FROM delivery_delay)) AS on_time_median\nFROM\n    on_time_orders;",
+     "error": null
+    }
+   ],
+   "seconds": 13.8,
+   "gold_rows": [
+    [
+     26.198067129629628,
+     6.945578703703704
+    ]
+   ],
+   "answer_rows": [
+    [
+     7.0,
+     7.0
+    ],
+    [
+     null,
+     6.0
+    ]
+   ]
+  }
+ ]
+}

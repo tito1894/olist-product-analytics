@@ -63,68 +63,78 @@ The impact figures are ceilings or reach, not forecasts, and they overlap. Effor
 
 | Element | Design |
 |---|---|
-| Hypothesis | An early warning with a new date lowers the share of 1–2 star reviews |
+| Hypothesis | An early warning with a new date lowers the share of 1–2 star reviews among customers whose parcel is late |
 | Entry | A parcel in transit reaches a 50% risk of missing its promised date, based on its route's history |
 | Randomisation | 50/50 at the moment of entry; a customer keeps the same group for later orders |
 | Groups | Alert, or today's experience |
-| Primary metric | Share of 1–2 star reviews among entered orders that are reviewed |
+| Primary analysis | Share of 1–2 star reviews among **late entered orders**, both groups. Late = not delivered by the original promised date |
+| Secondary analysis | Share of 1–2 star reviews among **all entered orders**, both groups |
+| Other secondary measures | Repeat rate within 180 days (far too small an effect to detect here); share of new dates kept |
 | Guardrails | Non-delivery rate; promised delivery time |
-| Secondary | Repeat rate within 180 days (far too small an effect to detect here); share of new dates kept |
 | Review request | Same timing as today in both groups |
 | Significance, power | 5% two-sided, 80% |
+
+### Why analysing only late orders is valid
+Picking a subgroup using something that happens after randomisation is usually unsafe, because the treatment may change who ends up in it. Here **the alert cannot change whether a parcel is late**: it goes to the customer, not to the seller or carrier, and the original promised date is fixed before entry. So the late orders in the two groups are comparable.
+
+Two safeguards:
+- **"Late" includes parcels that never arrive.** If the alert led some customers to cancel, counting only parcels delivered late would remove them from one group.
+- **Check that the late share is the same in both groups.** A customer could still react in a way that changes arrival, for example by cancelling early or collecting the parcel. If the shares differ clearly, the primary comparison is not trustworthy and the all-entries result is the one to read.
+
+False alarms are left out of the primary analysis but still receive the alert, so the secondary analysis and the on-time orders must be checked for harm.
 
 ### Trigger backtest
 Orders bought January to August 2018, using route history from before 2018.
 
-| Risk threshold | Orders entering per month | Share that ended up late | Median warning (all entered) | 1–2 star share |
+| Risk threshold | Orders entering per month | Share delivered late | Median warning (all entered) | 1–2 star share (all entered) |
 |---|---|---|---|---|
 | 30% | 1,365 | 37% | 6 days | 33.6% |
 | **50%** | **969** | **52%** | **3 days** | **43.1%** |
 | 70% | 760 | 67% | 2 days | 52.1% |
 
-**Call made: 50%.** It warned 91% of eventually late orders before the promised date, while about half of alerts were false alarms. With route history up to May 2018 and orders from May to August, the figures were 33% late, 81% warned in time and a 23.6% baseline, so the baseline moves a lot between periods. A two-group test cannot say which threshold is best.
+**Call made: 50%.** It warned 91% of orders delivered late before the promised date, while many alerts were false alarms. With route history up to May 2018 and orders from May to August, 33% were delivered late and 81% of those were warned in time. A two-group test cannot say which threshold is best.
 
-### Sample size
-Baseline 43.1% of 1–2 star reviews; two-proportion z-test.
+### Sample size and enrolment
+At the 50% threshold, 60.7% of entered orders miss the original date (including those never delivered), and 64.3% of their reviews are 1–2 stars.
 
-| Smallest drop to detect | Reviewed orders per group | Orders to enter in total | Months of enrolment |
+| Smallest drop to detect among late orders | Reviewed late orders per group | Orders to enter in total | Months of enrolment |
 |---|---|---|---|
-| 3 points | 4,237 | 8,652 | 8.9 |
-| **5 points** | **1,514** | **3,092** | **3.2** |
-| 10 points | 370 | 756 | 0.8 |
+| 3 points | 4,073 | 13,814 | 14.3 |
+| **5 points** | **1,481** | **5,023** | **5.2** |
+| 10 points | 378 | 1,282 | 1.3 |
 
-**Call made: design for a 5-point drop**, which needs **about 3,100 entered orders (1,546 per group), about 3 to 4 months of enrolment** at 2018 volume, plus time for the last orders to arrive and be reviewed. Three points would take too long, and 10 would miss smaller useful effects.
+**Call made: design for a 5-point drop. Enrol until each group has 1,481 reviewed late orders**: about 5,000 entered orders, or **about 5 months** at early-2018 volume, plus time for the last orders to arrive and be reviewed.
+
+**The cost is longer enrolment.** Sizing on all entered orders would take about 3,100 orders and 3 months, but only if the drop applied to everyone entering. It also depends on how often parcels are late: in the quieter May to August 2018 period the late share was 39.0%, and the same target needs about 8,300 orders, or **nearly 10 months**.
 
 ### Analysis and decision rule
-- Compare everyone as randomised, including false alarms and undelivered orders.
-- Check that the groups are the expected 50/50 size and that review response rates match.
-- Analyse the primary metric once, at the planned sample size.
+- Compare orders in the group they were randomised to.
+- Check the 50/50 group sizes, the late share and the review response rate in each group.
+- Analyse once, when the target number of late orders is reached.
 - Report orders that arrived on time separately: a false alarm could itself cause annoyance.
-- Ship if the 1–2 star share is lower with a 95% interval excluding zero, non-delivery is not clearly higher, and on-time orders are not clearly worse.
+- Ship if the primary share is lower with a 95% interval excluding zero, non-delivery is not clearly higher, and neither all entered orders nor on-time orders are clearly worse.
 
 ### Simulation of the planned analysis
 **This is a simulation, not an experiment.** Review outcomes are random draws from an effect we assume. It checks how the analysis behaves and says nothing about whether the alert works.
 
-Each run randomises 3,100 orders 50/50 and applies a two-proportion test; each scenario is repeated 1,000 times.
+Each run randomises 5,023 orders 50/50, applies a two-proportion test to both analyses, and is repeated 1,000 times. The alert is assumed to affect late orders only.
 
-| Baseline 1–2 star share | Assumed truth | Runs with p < 0.05 | What that rate is |
+| Assumed truth | Analysis | Runs with p < 0.05 | What that rate is |
 |---|---|---|---|
-| 43.1% (all orders entering) | 5-point drop | 81.8% | Power |
-| 43.1% | No effect | 4.0% | False-positive rate |
-| 62.4% (late orders) | 5-point drop | 79.7% | Power |
-| 62.4% | No effect | 4.7% | False-positive rate |
-| 43.1% | 5-point drop for late parcels only (2.6 points overall) | **33.1%** | Power |
+| 5-point drop on late orders | Primary: late orders | **78.2%** | Power |
+| 5-point drop on late orders (3.0 points across all entries) | Secondary: all entries | 53.8% | Power |
+| No effect | Primary: late orders | 5.0% | False-positive rate |
+| No effect | Secondary: all entries | 5.2% | False-positive rate |
 
-- Power and false-positive rate are close to the planned 80% and 5%.
-- **A single test can miss a real effect.** The first 62.4% run with a true 5-point drop estimated −2.9 points (95% CI −6.4 to +0.6, p = 0.10). The first no-effect run gave +2.1 points (95% CI −1.4 to +5.5, p = 0.24).
-- **Main risk: dilution.** The 3,100 orders are enough only if the drop is 5 points across everyone entering. About half of entries are false alarms, so if only late parcels benefit, they need a drop of nearly 10 points to produce that.
-
-The 62.4% rows show late orders alone. The test cannot select them, because lateness is not known when an order enters.
+- The primary analysis has close to the planned 80% power and 5% false-positive rate.
+- With the same orders, looking at all entries would miss this effect almost half the time. A non-significant secondary result is therefore not evidence against the alert.
+- A single run is noisy: the first one with a true 5-point drop estimated −3.9 points (95% CI −7.4 to −0.4).
 
 Reproduce with `.venv\Scripts\python simulate_ab.py`.
 
 ### Limits of the design
-- **Non-delivery is a weak guardrail at this size:** it can only reliably detect a rise of about 3 points.
+- **The result applies to late parcels.** It does not by itself show that alerting is good for everyone who receives it.
+- **Non-delivery is a weak guardrail:** at about 5,000 orders it can only reliably detect a rise of about 2 points.
 - **Promised delivery time cannot be moved by the alert**, because it is set before entry. It serves as a check that the groups are balanced.
 - Orders that never reach the carrier cannot enter.
 - The new-date rule has not been backtested.

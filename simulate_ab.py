@@ -2,38 +2,22 @@
 
 Reviews are random draws from an assumed truth. This checks how the planned analysis behaves; it says
 nothing about whether the alert works.
+
+Primary analysis: entered orders that miss their original promised date, in both groups.
+Secondary analysis: all entered orders. The alert is assumed to affect only the primary population.
 """
 import random
 from math import sqrt
 from statistics import NormalDist
 
-import duckdb
+from ab_design import primary_design
 
-ORDERS = 3100
 RUNS = 1000
 DROP = 0.05
 SEED = 42
 
-con = duckdb.connect("olist.duckdb", read_only=True)
-
-# Real baseline for late orders: share of 1-2 stars among reviewed, and share reviewed.
-late_bad, late_reviewed = con.execute("""
-WITH r AS (
-    SELECT order_id, review_score FROM order_reviews
-    QUALIFY row_number() OVER (
-        PARTITION BY order_id ORDER BY review_answer_timestamp DESC, review_id) = 1
-)
-SELECT avg((r.review_score <= 2)::INT), count(r.review_score) / count(*)
-FROM orders o LEFT JOIN r USING (order_id)
-WHERE o.order_status = 'delivered'
-  AND o.order_delivered_customer_date::DATE > o.order_estimated_delivery_date::DATE
-""").fetchone()
-
-BASELINES = {
-    "late orders": (late_bad, late_reviewed),
-    # From ab_design.py (threshold 50%, January to August 2018): everyone the trigger would enrol.
-    "all orders entering the test": (0.431, 0.979),
-}
+# Baselines, shares and enrolment from the historical backtest (January to August 2018).
+D = primary_design("2018-01-01", drop=DROP)
 
 
 def two_proportion_test(bad_c, n_c, bad_t, n_t):
@@ -46,43 +30,39 @@ def two_proportion_test(bad_c, n_c, bad_t, n_t):
     return diff, diff - half, diff + half, 2 * NormalDist().cdf(-abs(z))
 
 
-def one_test(rng, baseline, reviewed, drop):
-    """Randomise the orders 50/50, draw who reviews and who gives 1-2 stars, then analyse."""
-    control = rng.binomialvariate(ORDERS, 0.5)
-    n_c = rng.binomialvariate(control, reviewed)
-    n_t = rng.binomialvariate(ORDERS - control, reviewed)
-    bad_c = rng.binomialvariate(n_c, baseline)
-    bad_t = rng.binomialvariate(n_t, baseline - drop)
-    return two_proportion_test(bad_c, n_c, bad_t, n_t)
+def one_group(rng, entered, drop):
+    """(1-2 stars, reviews) for missed orders, then for all entered orders."""
+    missed = rng.binomialvariate(entered, D["share"])  # the alert cannot change this share
+    n_missed = rng.binomialvariate(missed, D["reviewed"])
+    bad_missed = rng.binomialvariate(n_missed, D["baseline"] - drop)
+    n_other = rng.binomialvariate(entered - missed, D["other_reviewed"])
+    bad_other = rng.binomialvariate(n_other, D["other_baseline"])
+    return (bad_missed, n_missed), (bad_missed + bad_other, n_missed + n_other)
 
 
-def diluted():
-    """Extra case: the alert helps only parcels that end up late (52% of entries, ab_design.py)."""
-    baseline, reviewed = BASELINES["all orders entering the test"]
+def one_test(rng, drop):
+    """Randomise the entered orders 50/50 and run both analyses."""
+    control = rng.binomialvariate(D["total"], 0.5)
+    c_primary, c_all = one_group(rng, control, 0.0)
+    t_primary, t_all = one_group(rng, D["total"] - control, drop)
+    return two_proportion_test(*c_primary, *t_primary), two_proportion_test(*c_all, *t_all)
+
+
+print(f"SIMULATION, not experiment results. {D['total']} entered orders per test, "
+      f"{RUNS} repeats, seed {SEED}.")
+print(f"Missed share {100 * D['share']:.1f}%. 1-2 stars: missed {100 * D['baseline']:.1f}%, "
+      f"other entries {100 * D['other_baseline']:.1f}%.")
+
+for scenario, drop in (("true 5-point drop on missed orders", DROP), ("no effect", 0.0)):
     rng = random.Random(SEED)
-    results = [one_test(rng, baseline, reviewed, DROP * 0.52) for _ in range(RUNS)]
+    tests = [one_test(rng, drop) for _ in range(RUNS)]
     print()
-    print(f"## 5-point drop for late parcels only ({100 * DROP * 0.52:.1f} points across all entries)")
-    print(f"  p < 0.05 in {100 * sum(r[3] < 0.05 for r in results) / RUNS:.1f}% of runs")
-
-
-print(f"SIMULATION, not experiment results. {ORDERS} orders per test, {RUNS} repeats, seed {SEED}.")
-for name, (baseline, reviewed) in BASELINES.items():
-    print(f"\n## Baseline: {name}, {100 * baseline:.1f}% 1-2 stars, {100 * reviewed:.1f}% reviewed")
-    for scenario, drop in (("true 5-point drop", DROP), ("no effect", 0.0)):
-        rng = random.Random(SEED)
-        results = [one_test(rng, baseline, reviewed, drop) for _ in range(RUNS)]
+    print(f"## {scenario}")
+    for i, (name, truth) in enumerate((("primary, missed orders", -drop),
+                                       ("secondary, all entries", -drop * D["share"]))):
+        results = [t[i] for t in tests]
         diff, low, high, p = results[0]
-        diffs = sorted(r[0] for r in results)
-        print(f"\n{scenario}")
-        print(f"  first run: difference {100 * diff:+.1f} points, "
+        print(f"{name} (true difference {100 * truth:+.1f} points)")
+        print(f"  first run: difference {100 * diff:+.1f}, "
               f"95% CI {100 * low:+.1f} to {100 * high:+.1f}, p = {p:.4f}")
-        print(f"  p < 0.05 in {100 * sum(r[3] < 0.05 for r in results) / RUNS:.1f}% of runs "
-              f"(lower with alert: {sum(r[3] < 0.05 and r[0] < 0 for r in results)}, "
-              f"higher with alert: {sum(r[3] < 0.05 and r[0] > 0 for r in results)})")
-        print(f"  CI contains the true difference in "
-              f"{100 * sum(r[1] <= -drop <= r[2] for r in results) / RUNS:.1f}% of runs")
-        print(f"  middle 95% of estimates: {100 * diffs[int(0.025 * RUNS)]:+.1f} to "
-              f"{100 * diffs[int(0.975 * RUNS) - 1]:+.1f} points")
-
-diluted()
+        print(f"  p < 0.05 in {100 * sum(r[3] < 0.05 for r in results) / RUNS:.1f}% of runs")

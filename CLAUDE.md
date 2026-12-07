@@ -36,5 +36,5 @@ Decided in Phase 4 (details in `docs/cohorts.md`):
 - Never claim a number that was not computed from this data. Correlation is not causation: say "associated with" unless the design supports more.
 
 ## Working rules
-- No secrets in the repo. README public-ready, in the style of github.com/tito1894/solana-token-screener.
+- No secrets in the repo. README public-ready.
 - **Ask before any commit or push.**

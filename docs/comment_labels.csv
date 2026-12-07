@@ -1,0 +1,251 @@
+sample_no,order_id,group,label
+1,7f8df73aeab603648dec28a5f6cfadc3,multi,missing/partial
+2,1f18ee0a409056c8fb31ec0e16fbeb40,single,damaged/quality
+3,04c28d1572e04b2b3e5b80ca7559e750,single,damaged/quality
+4,cf3b05f002f2f6318d2b1dada8adec0f,single,delivery/other
+5,f7667bdd9bdb0953511db7d56f25865c,single,damaged/quality
+6,3adab61474a972a1606b0c78d64b8aee,multi,missing/partial
+7,3f9e5f1ff83930fc1b3ad1300b4ad725,single,missing/partial
+8,5cf4f1db71ef2896c0c286637f7dffd1,single,missing/partial
+9,35681d761149a472aa05d9fe484c61b3,multi,missing/partial
+10,3063d2baad6269e27b331c726fff2135,single,wrong item
+11,e8899387e52fb6a10ae971c69eb09bf5,single,missing/partial
+12,c6145367b8875991548124ffeb6d11d3,multi,wrong item
+13,b1a7bd6a9d10076c91e88bc510406b46,multi,delivery/other
+14,65a8188ac159451144d490db3a0909c9,single,missing/partial
+15,99268218a07f08ded2575058ffefb286,multi,missing/partial
+16,816c1aa9dbcfd7482f467ac32d92bf0e,single,delivery/other
+17,e282dabaac0b31c7da8a0896fd56e7f3,single,missing/partial
+18,6389c29392c5959831de3e0875ae1cb3,single,wrong item
+19,61a7f6ac7afdcaf8a5b907eceefc0b33,multi,missing/partial
+20,ad286e926f0a816e7b604bd0c9db8b1c,single,damaged/quality
+21,c432657bb18ddf7f48b7227db09048d4,multi,missing/partial
+22,62fc42cf39543a45aa577931a1665228,multi,missing/partial
+23,01ccc64a2b38fdb87c25cb1944934670,multi,missing/partial
+24,ac497fa7b396844289feb8bf6c8ac608,multi,missing/partial
+25,40a0d43c361fd8433d1e982929fd635f,multi,missing/partial
+26,28915ae2a90c218f0c2b7f8e0fb280e0,multi,missing/partial
+27,b6e5ddeaf2e5b56015e295beb333f305,multi,delivery/other
+28,be0f8b9e1444dc69d1288a37e32d2895,multi,missing/partial
+29,4b87a2c8b410e2e61c12c83790810587,single,delivery/other
+30,af1ffd059ac0a5f3996b4fe6c2863116,multi,missing/partial
+31,33cd2b3de2ec32a78518fd9a66c98641,single,delivery/other
+32,011af0959ebf2b09a062867811dc63b5,single,damaged/quality
+33,bd69cd564f711eddada0e30038e89558,multi,damaged/quality
+34,fba65f440e70a49fc76b781c48ca3e62,single,not as described
+35,ceb9ba23c2692423f47bd10e0f86bcc5,single,delivery/other
+36,713eda1fb337fff2cccfae60fd0b411e,multi,missing/partial
+37,41a75aec932b24ba50e98ba8b50b625d,multi,missing/partial
+38,39863c5c4361d19d8c48522f77fb3bed,single,missing/partial
+39,ba9a7c92052d9666424a1c3cc395a5fb,multi,missing/partial
+40,3caf494d4c5d2bd8d542138e316ad680,multi,missing/partial
+41,e126a4c926bda89ae444a788cb74d989,multi,missing/partial
+42,b76914fad8489589b7eca037a01c7dc6,single,damaged/quality
+43,63f614943d491bc768817b14c55d348c,multi,missing/partial
+44,4b21051fef724a86e4d984ffc12fdd99,multi,missing/partial
+45,7aac44d0de12f13cf2a5f9235a5a9e37,single,damaged/quality
+46,649a1e8e34e85fc2892b907e6bf7ddb3,multi,missing/partial
+47,405894653b2f151f3eb662b80f9b8a92,multi,missing/partial
+48,5f303c97922b4eed59bca1e3b503f984,multi,delivery/other
+49,1751f4e14a08d5188324c3a04175f76f,multi,damaged/quality
+50,32e3f54d03f202e02cfc79f9fd91fd06,single,damaged/quality
+51,9d0ead55b274d0c21fe95108b4b3ffe8,single,wrong item
+52,673c33bc0fb36d9b542e2bb104c14841,single,delivery/other
+53,ba89a3d7d01c8a2a0bbdb514a851e9f1,multi,missing/partial
+54,8a98b899923f5a4f37a74af5c8b1d774,multi,missing/partial
+55,14f67483eeb4f3204bff15ecab4dbd45,single,wrong item
+56,08e68e2142974e562f504a105edbba76,single,damaged/quality
+57,1baafdbda29613148a2517059b996b95,multi,missing/partial
+58,0cb316841c24af560f6af0e3fb36137a,multi,missing/partial
+59,1c961234d514101345679cb6028102fa,single,delivery/other
+60,e9a85f45594b8912672374e10d99f1a7,single,damaged/quality
+61,3bc480522832a0e93da7aeced8fcd9a1,multi,missing/partial
+62,8e1ded141534096603108f1ee5c27735,single,delivery/other
+63,722e7452a1ac677a58f6ad6ed2a94420,single,wrong item
+64,ecfafbdac2fa97abd625bb499d83c50a,multi,missing/partial
+65,0f916489801ab47804cc7da10fe0dd6d,multi,missing/partial
+66,4c7ced0f699389f760f6bee7e99f7b35,multi,missing/partial
+67,95c46d8a9e4c24ee3a09cff518a7cd99,single,missing/partial
+68,1cbfc1686ec52edcda358b248aae81fd,multi,missing/partial
+69,f2e891dfdc747b73c508d7a5689e82bf,single,wrong item
+70,5bfd0cddafa5fbbaa95429ed5577be6c,single,damaged/quality
+71,893a5dc3f4f76c2168a2e14be5671e1d,multi,missing/partial
+72,be40ba471371fdea735b41499c8655c7,multi,delivery/other
+73,48c37ee80e51a60b382e320467cc9d37,multi,wrong item
+74,626d1cc366da566023f1b3d8e202d568,single,not as described
+75,9c7420176504e0322420860db10766e4,single,missing/partial
+76,76fe90b7376fab4bbce87be140c970f1,multi,missing/partial
+77,df5b1e6edf6451c6cd99e167739d9d56,single,delivery/other
+78,264af1175f2425bc604b8547920207a2,single,not as described
+79,445aaad4cce346818af0ce07050bf4fa,multi,wrong item
+80,b75335994c32baf97dc6ab68ecc64e4f,single,delivery/other
+81,b1501234c007ae50246518bde6945cf6,single,wrong item
+82,c901aee1a796480fc91d75a1214eb170,multi,missing/partial
+83,3ea886b4bdd5f739ff9eca6e87e08d18,multi,missing/partial
+84,7cfdf7265c9572fc7b7cbd3b9cc438b7,multi,missing/partial
+85,fb2dccfadca8cd6ebddc5d10ae48d1f7,multi,missing/partial
+86,168d3552147af1da6282c46975968c45,multi,missing/partial
+87,1446f87ab63443ca948c7faa3d7ef194,multi,missing/partial
+88,5020a3db49225f967490d76021c7d13a,multi,missing/partial
+89,adf6c7a4c57ba5caa49483326f12cd3f,multi,missing/partial
+90,66c14b06bc8003888862ecf57985bbaf,multi,missing/partial
+91,5e0238f4a57ea0c2a69aad35627b57f0,multi,missing/partial
+92,3789e9b1be0db55442c1ae8b24ab51ec,multi,missing/partial
+93,0d3e9a1db3f3e32d92a74cf84605172d,multi,missing/partial
+94,4a3798db024e5f7ec925bd803ec5567c,multi,not as described
+95,4cf039bb3ac612eaf93de354f5da9cbe,multi,missing/partial
+96,f1d18fb87d755ecddcf4c37e141aa4f0,single,not as described
+97,1f8f107ec282753323eb8c093b00767c,single,missing/partial
+98,49cafbbff42233d698ba0e203810e394,multi,missing/partial
+99,3311d98897ca2c0c66c09cb3e4c45447,single,damaged/quality
+100,029f37989dcd7c9b928028086d68034b,single,missing/partial
+101,12809f06294a669708dc0edcb403b507,multi,missing/partial
+102,32006bb319deb6aa1c96bc8194382f2e,single,wrong item
+103,68e6025320f22a05b32dd8e3fb061fc0,single,not as described
+104,ea5f30a182b04fd1296273605983b9a4,multi,missing/partial
+105,7b9c79725cdb375638eae34455acbef0,single,wrong item
+106,f0536754654db1ab9ce4d7c1d369276b,multi,damaged/quality
+107,19e4266dc016719bc96212fff65532d2,single,damaged/quality
+108,1c8b4e99b0bc55e61bda13d020efb26d,multi,damaged/quality
+109,20406ee2d530e69d8cbbb87409cc609f,multi,wrong item
+110,dd9aa4781edd47b13197cd4745fa846b,single,damaged/quality
+111,e6ce16cb79ec1d90b1da9085a6118aeb,multi,delivery/other
+112,297dfeab4cdd5749b9d6485e13e89877,single,wrong item
+113,b4b23a5f1e3af0a90cce47b18af0e612,multi,damaged/quality
+114,cdf7511b632d2a9b53d70b1e24a45e70,multi,missing/partial
+115,6d785f644bb980fb780ae00dcac90210,single,damaged/quality
+116,a9893544355d8abefe6473f21f162c5b,multi,missing/partial
+117,2ebb1fd53e7b4bd81b7b1e9242b91262,multi,missing/partial
+118,d8d5b2d660ff0d4f9391b823cf3d6b3c,multi,missing/partial
+119,c46f950813dd2dd9bab4188dceb83175,single,missing/partial
+120,eb5201600668a3cd864c0b28f54c212a,multi,missing/partial
+121,c14d2e12b876b00738f6c4ae6329e1dc,single,damaged/quality
+122,3e60f029bab712985ebe5bb542730b6e,multi,wrong item
+123,e503810be7ff9fce3bffb662632b4479,single,missing/partial
+124,c7aa0d557dc01880717bbcce8c72640e,multi,missing/partial
+125,bb0053cdec4b5850b4682e029eb3347f,multi,missing/partial
+126,2cc44017e7eba3d4a59e029af9df7e31,multi,missing/partial
+127,993da8482e658ec7f1d0c6d955604936,single,wrong item
+128,f9a4431b06162517b2bc2fbaf8f9645a,multi,missing/partial
+129,7f73858012ce32efed89439a20062df2,multi,missing/partial
+130,f91a6274f42705db22d06ba516968a56,multi,missing/partial
+131,a8b2111a24cd1ebe4246f720de1b238b,single,damaged/quality
+132,1fa4bffa6539c9b85fa24de8db7b2d48,single,damaged/quality
+133,d8e084f74fa06f591e326975ca18a905,single,wrong item
+134,0d4705a6e6fc84a31808604039a41807,single,wrong item
+135,0749bdde40245b5fb3b375dadfd4ebe3,multi,delivery/other
+136,090967205f5215e5d3053cefdbce5aac,multi,missing/partial
+137,48e86fac091ccf24da8a7ebc63ec3111,multi,damaged/quality
+138,e352ff9f2e0ad057b6ce41cc5a662991,multi,missing/partial
+139,13ca758b93a2298b4571f97a8a97e3e5,multi,damaged/quality
+140,a2344ae300ac3c903f74d04494e45a2e,multi,missing/partial
+141,a72dab58dbb03b5509db9d29c658dc0d,multi,missing/partial
+142,f77e126a18d3f6d78bab9e393cf25a73,single,not as described
+143,2455cbeb73fd04b170ca2504662f95ce,multi,missing/partial
+144,94647755aed55676ec36da516c9d439f,multi,missing/partial
+145,e4805728ef2799ec455a63ddd08aa52e,multi,missing/partial
+146,50f3744f49a3eebbef56210a31a6d365,multi,missing/partial
+147,7c42aafccecb4aefc0c0b345114cb321,single,wrong item
+148,553e31affcb8c69f75f7fa6d7978be44,multi,missing/partial
+149,44ea86700a44cf863db3616415b5f9ad,multi,missing/partial
+150,80b8546dc40a96e03d6be3b166ceb025,multi,missing/partial
+151,1c4b283e95602be28c975207016558f1,single,wrong item
+152,b8cf03f4a08e3dc7eb2509ef520b20e2,multi,missing/partial
+153,475f773f6c0d909e49b758adb2401e3a,single,damaged/quality
+154,874b5f0892d39a5537e47c53d0ad4457,single,wrong item
+155,c1deab56eafcb4bec7703bbe7bd25137,single,not as described
+156,ca0400dec2c292340c373e63b1c2c597,multi,missing/partial
+157,7683e28d403c6a04e30902e9e415eec8,multi,missing/partial
+158,fd7303a4968ffb3832a0bc5fca2d2b6a,single,damaged/quality
+159,232ac1c81c6a84fd76f9653b248b5d92,single,not as described
+160,4ab2c1c6f21974d6332c0531a74eef20,single,damaged/quality
+161,a85b39b522ebdc78718abeca337444a5,single,damaged/quality
+162,09854629eee79bc8d606247198ae822b,multi,missing/partial
+163,5ce15ec3d65174e3ebfd1d12ee096fb6,multi,missing/partial
+164,3d98513a866612491197796c741dd71e,multi,missing/partial
+165,9c3d7e9c15eacd69760b2e438fd5e3bb,multi,missing/partial
+166,1a5303d4c0d2c69405f74c3c005a5ea4,single,missing/partial
+167,2db6682455f3a6b47b5202e00c855789,multi,missing/partial
+168,b2cf020b24748745f3e8e4d06f9b988c,multi,missing/partial
+169,3b5fbf2b705ef6784eceb4cfafb46d4b,multi,wrong item
+170,dd3a38574dce5ca54d9475f70832f21c,multi,missing/partial
+171,a0c370a65210b6a6e739cf8e302b9c77,multi,missing/partial
+172,3aa41f0c241b0ef62147d849b02313be,single,wrong item
+173,c71cbdb7b9942bb81f17f42771a10f90,single,wrong item
+174,d0d5164d91d59570247b483352eee612,multi,wrong item
+175,081c75b9982020f01f5672792408d728,single,damaged/quality
+176,4cfd0406d7db1d6877a1f7cbbaa722bc,single,wrong item
+177,cab899336401fd910bf645dc446d42de,multi,missing/partial
+178,190a104710f7a653bd65f673e8f5ba11,multi,missing/partial
+179,48e70325bb404002e8ab78b3cf46a5fb,multi,missing/partial
+180,bfc9f97fc7ddacf8a3c33c4b2bd15a93,multi,wrong item
+181,ecfac5c29a3281d0ccd4cd7b53ae7ece,single,delivery/other
+182,d866a99eedddb2e64c1dc53d01c9ea15,multi,missing/partial
+183,6e5fc24bede0e47389f2042dc5f8473f,single,not as described
+184,52636dd3c039f62169b0eb724af63047,single,damaged/quality
+185,fd2501379f4567dee6308aa8484f1a5a,single,damaged/quality
+186,29ae0692b28230c48573dd73920619c2,multi,missing/partial
+187,49a5294baa5c1b7681da8529df02572b,single,missing/partial
+188,9023f19129c14dadfacec1394f255de9,single,damaged/quality
+189,9f1d354d0b38456cb1333c100e1388c5,multi,missing/partial
+190,58bf9a6d114d3c24f036469c84a91693,multi,missing/partial
+191,df5097a15b08e55f820169e963f6fd2c,multi,missing/partial
+192,b13efaac3f8cb7730ba737059abc614b,multi,missing/partial
+193,af1f8e604dd6e52d35dd93dd7c2b46da,multi,missing/partial
+194,ffabb8ed44ae4f83efd9d206904d88f5,multi,missing/partial
+195,6f199c0873866afaadffaa53f4808a21,single,damaged/quality
+196,698dffc04f786cb3f8f5731d96f2d9c7,single,wrong item
+197,adf281b98295b5c27f37e402ed781595,multi,delivery/other
+198,a5ab79112c78debd4b955110537a446c,multi,missing/partial
+199,d839ea07a528e914f89702508023da37,multi,delivery/other
+200,555e60e282181725debc9eb2d69fda3f,multi,missing/partial
+201,701a1cb9e6b39469d8ec105565f33277,single,delivery/other
+202,771c4f1f521f462e4b95619e648aaeab,multi,missing/partial
+203,940d9b6c9ee80f7a059b05f7106d96a3,multi,missing/partial
+204,0036757472ece3dde52fd4bfd929c90e,single,delivery/other
+205,a52e3d383eaf9797e19309a2f0fbc4b2,multi,missing/partial
+206,c9397dbfd867734646abb1df12a5f625,multi,missing/partial
+207,f04955e9d40fccf99360d76c463cf97e,multi,missing/partial
+208,d54bea5ba90238aa83323565749538a1,single,missing/partial
+209,f2710c3e65b68cfc927a8aac6ecebe83,multi,not as described
+210,65f0f32bf61ebe1f0fd39ef5c56a583a,single,missing/partial
+211,afd363f0f987b7f9bf8e2e1b3cb543dd,multi,missing/partial
+212,d793a2f7a07ce993cbdd2d6ffac8972e,single,not as described
+213,9a5d120ae552d50b367cad2bbd87caa0,multi,missing/partial
+214,1b03d26a97ac5fda045a6f88d0d88d7a,multi,missing/partial
+215,371c8cf0e8b96be301f7c2648b9846e3,single,delivery/other
+216,d01c0baa4630bdd8a5d0266931837209,multi,missing/partial
+217,e85a5feeff7fbda800ceecfd2fb221e1,multi,missing/partial
+218,cebe3ad5dd36961f040f2fff4da454fe,multi,damaged/quality
+219,ebb5affa057893d369c438b0eee8e2b0,single,damaged/quality
+220,d95ca1fcb72812383e41e2eb7ca65dc2,multi,missing/partial
+221,3e269d8ec37b0e8f74c0aaac57c8b059,multi,missing/partial
+222,6efae6c7b38cde4c5833376accaedb02,multi,missing/partial
+223,d778bedecb77b234aeb18dc79ff59194,single,missing/partial
+224,6a84c0dc9f5ad55bac8d9847b9556719,multi,missing/partial
+225,6a4ce4b6c9db497b72fc7446e987ffb7,multi,missing/partial
+226,c3aa096e341a72813ecfb834df16b91e,multi,delivery/other
+227,ad0fdf82adbac10e4f1161e52433fed4,single,damaged/quality
+228,dde501be9ad20d82ea7709dbaade2aa0,single,missing/partial
+229,7e441aaf6e4a5f2985bbe36be6e59208,multi,missing/partial
+230,1e320b8dbbc014bc3b5c7b82156df80c,single,missing/partial
+231,309b9de8813533826a3005f94bee92b9,multi,missing/partial
+232,a245a32d07762c385b4620fd16bab160,multi,missing/partial
+233,9b1feddaf70fe81f5182faabb45bede6,multi,delivery/other
+234,b02cdf25c3ec98d2a8c9c0906981e3af,single,delivery/other
+235,f25f425c1627a369f769d91d56c3da67,single,damaged/quality
+236,f65688a2dd980f034760d28080f065a5,single,delivery/other
+237,96d4ceb5b0712cdd069256b87084f728,multi,missing/partial
+238,89dfba99bc6a9836761392161809f4c7,single,delivery/other
+239,c8590303527208d2ea0f2eb752ae074a,single,damaged/quality
+240,d1537836c453f9672f80c422d1af8cab,multi,missing/partial
+241,c5e7498e13b3cedcde9bbefcd98596e4,multi,wrong item
+242,6a6f17e757e213c9287c353998a5b054,multi,missing/partial
+243,2eb868f2f7abdf4284337d1cdeb7399b,multi,damaged/quality
+244,fc373604aed2464ded6a10235309ed93,multi,wrong item
+245,74392b22a4cf55ce851b04ca127f6ca6,single,damaged/quality
+246,3cbf16b8242e78d602909f15aaac29eb,single,damaged/quality
+247,075d1d2a3ac6d55e925dda5e2ad0c6fe,multi,missing/partial
+248,1ae8a88bf94d02224f932e18297baa64,multi,missing/partial
+249,937b8c2c23c033f63b1b46e876b2c385,multi,missing/partial
+250,f442020e13b718d40746ce039d97b4c2,single,delivery/other

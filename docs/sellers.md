@@ -33,4 +33,21 @@ Late rates are similar across categories with 1,000 or more orders (4.2% to 8.0%
 
 Multi-item orders are about 10% of on-time orders but 27% of their 1–2 star reviews.
 
-Reproduce the numbers with `.venv\Scripts\python sellers.py`.
+## What the comments say
+1–2 star comments on orders delivered on time: a random sample of 150 multi-item orders, plus 100 one-item orders for comparison.
+
+| Complaint type | Multi-item (95% CI) | One item (95% CI) |
+|---|---|---|
+| Missing or partial delivery | **79%** (72 to 85) | 19% (13 to 28) |
+| Damaged or poor quality | 6% (3 to 11) | 33% (25 to 43) |
+| Wrong item | 7% (4 to 12) | 20% (13 to 29) |
+| Delivery or other | 7% (4 to 12) | 18% (12 to 27) |
+| Not as described | 1% (0 to 5) | 10% (6 to 17) |
+
+**Multi-item complaints are mostly about things that did not arrive**, although the order is marked delivered. This holds with one seller (77% of 116 comments) as well as several (88% of 34).
+
+**Labels are AI-assigned and spot-checked by the author on 5 examples.** There was no second full labelling, so treat the shares as indicative. The two groups were shuffled together for labelling, but the text often reveals the group.
+
+Labelling rules: "missing or partial" includes comments saying nothing arrived. A comment fitting several types takes the first of: missing, wrong item, damaged or quality, not as described.
+
+Reproduce the numbers with `.venv\Scripts\python sellers.py` and `.venv\Scripts\python comment_sample.py --summary`. Labels are in [comment_labels.csv](comment_labels.csv).

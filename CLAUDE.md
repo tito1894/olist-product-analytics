@@ -1,13 +1,17 @@
 # Olist product analytics
 
 ## The product question
-On Olist (Brazilian marketplace, ~99k orders 2016–2018), late deliveries average **2.27 stars** vs **4.29** on time, and only **3.1%** of customers ever order twice.
+On Olist (Brazilian marketplace, ~99k orders 2016–2018), late deliveries average **2.27 stars** vs **4.29** on time, and only **2.0%** of customers order again within 180 days.
 **What should the product team fix first, and how would we prove it worked?**
 
 Decided in Phase 1 (details in `docs/framing.md`):
 - **Late** = delivered on a later calendar day than the promised date.
 - **North star**: good order rate (on time and rated 4–5), 77.2%.
 - **Guardrails**: average promised delivery time, non-delivery rate (any status other than `delivered`, measured after the promised date).
+
+Decided in Phase 4 (details in `docs/cohorts.md`):
+- **Repeat rate** = ordered again on a later day within 180 days of the first order.
+- We fix lateness for **review scores and seller reputation, not retention**.
 
 ## Environment
 - Windows, PowerShell, VS Code. Venv activation is blocked: always run `.venv\Scripts\python ...`.

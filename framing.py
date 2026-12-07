@@ -50,10 +50,24 @@ show("Lateness and review score", BASE + """
            round(100 * avg((score <= 2)::INT), 1) AS pct_1_2_star
     FROM d GROUP BY late ORDER BY late""")
 
-show("Repeat customers", """
-    SELECT count(*) AS customers, round(100 * avg((n > 1)::INT), 1) AS pct_repeat
-    FROM (SELECT customer_unique_id, count(*) AS n
-          FROM orders JOIN customers USING (customer_id) GROUP BY 1)""")
+# Repeat = ordered again on a later day within 180 days. Only customers whose first order (from 2017)
+# leaves a full 180 days before 31 August 2018, where order volume stops.
+show("Repeat rate", """
+    WITH o AS (
+        SELECT customer_unique_id AS cust, order_purchase_timestamp::DATE AS day
+        FROM orders JOIN customers USING (customer_id)),
+    c AS (SELECT cust, min(day) AS first_day, count(*) AS n FROM o GROUP BY 1),
+    x AS (
+        SELECT c.cust, c.first_day, c.n,
+               count(*) FILTER (o.day > c.first_day AND o.day <= c.first_day + 180) > 0 AS repeated
+        FROM c JOIN o USING (cust) GROUP BY ALL)
+    SELECT count(*) FILTER (first_day >= DATE '2017-01-01' AND first_day + 180 <= DATE '2018-08-31')
+               AS customers,
+           round(100 * avg(repeated::INT) FILTER (
+               first_day >= DATE '2017-01-01' AND first_day + 180 <= DATE '2018-08-31'), 1)
+               AS pct_repeat_180d,
+           round(100 * avg((n > 1)::INT), 1) AS pct_two_plus_orders_any_time
+    FROM x""")
 
 show("Guardrail 1: promised delivery time in days (all orders)", """
     SELECT round(avg(date_diff('day', order_purchase_timestamp, order_estimated_delivery_date)), 1)

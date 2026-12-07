@@ -29,10 +29,10 @@ If the link were fully causal and late orders were reviewed like comparable on-t
 
 - Lateness is the largest factor we have measured, associated with about a quarter (27%) of 1–2 star reviews.
 - About three quarters are not accounted for by lateness. About two thirds (67.5%) come from orders that arrived on time.
-- **Next thing to investigate: the review comments**, to learn what goes wrong with on-time orders.
+- The [review comments on on-time orders](sellers.md) show what else goes wrong.
 
 ## What this means for the delay alert
-Fire it as soon as a parcel is projected to miss its date, ahead of the jump at 4 or more days late. The threshold trades early warnings against false alarms, and testing has to settle it. This analysis does not show that a warning helps: that is what the [A/B test design](phase7-notes.md) is for.
+Fire it as soon as a parcel is projected to miss its date, ahead of the jump at 4 or more days late. The threshold trades early warnings against false alarms; the [design](recommendations.md) sets it by backtest. This analysis does not show that a warning helps: that is what the A/B test is for.
 
 ## Limits
 - This is an association. Factors not controlled for, such as the seller or a damaged shipment, could explain part of the gap.

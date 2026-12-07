@@ -17,7 +17,7 @@ Decided in Phase 4 (details in `docs/cohorts.md`):
 - Windows, PowerShell, VS Code. Venv activation is blocked: always run `.venv\Scripts\python ...`.
 - Raw CSVs in `data\` (gitignored). `load_db.py` loads every `data\*.csv` into `olist.duckdb` (gitignored); table names drop the `olist_` prefix and `_dataset` suffix.
 - Tables: customers, geolocation, order_items, order_payments, order_reviews, orders, products, sellers, product_category_name_translation.
-- Deps: duckdb, pandas (see requirements.txt).
+- Deps: duckdb (see requirements.txt).
 
 ## Phases
 1. **Frame**: problem statement, north-star metric, guardrail metric.

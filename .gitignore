@@ -1,0 +1,6 @@
+.venv/
+data/*.csv
+*.duckdb
+.env
+__pycache__/
+CLAUDE.local.md

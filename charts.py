@@ -51,7 +51,7 @@ def single(data,title,sub,name,src,ylab):
     fig.text(0.01,0.99,sub,ha='left',fontsize=10.5,color=INK2)
     save(fig,name,src)
 
-single(c1,"Bad reviews rise steeply with every extra day late",
+single(c1,"Bad reviews rise steeply the later the order is",
  "Share of 1–2 star reviews, delivered orders, by days after the promised date",
  "01_bad_reviews_by_days_late.png","Source: Olist public dataset (2016–2018). One review per order (latest). Association, not proof of cause.","1–2 star reviews (%)")
 single(c3,"Multi-item orders get far more bad reviews, even when on time",

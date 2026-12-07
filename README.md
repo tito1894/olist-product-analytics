@@ -13,6 +13,12 @@ The goal is better review scores and seller reputation. **It is not retention:**
 
 Full user stories, acceptance criteria and test design: [docs/recommendations.md](docs/recommendations.md).
 
+**Headline finding: the later the parcel, the worse the review.**
+
+![Share of 1–2 star reviews by days late: 9.3% on time, 32.1% at 1–3 days, 67.7% at 4–7 days, 79.3% at 8 or more days](docs/img/01_bad_reviews_by_days_late.png)
+
+*Takeaway: 1–2 star reviews go from 9.3% on time to 67.7% at 4–7 days late, which is why customers should be warned early (an association, not proof of cause).*
+
 ## Key numbers
 | | |
 |---|---|
@@ -34,11 +40,22 @@ Full user stories, acceptance criteria and test design: [docs/recommendations.md
 | Recommendations | Backtest of the alert trigger, sample size, user stories | [recommendations](docs/recommendations.md) |
 
 ## Findings
-- **Late orders lose their time in transit.** Median transit is 26.2 days for late orders and 7.0 for on-time ones.
+
+### Order lifecycle: where late orders lose time
+![Median days per stage: carrier transit takes 26.2 days for late orders and 7.0 for on-time ones, seller handling 3.1 and 1.8](docs/img/02_stage_time_late_vs_on_time.png)
+
+*Takeaway: the extra time is mostly in carrier transit, so ranking sellers on lateness would target the wrong thing.*
+
 - **Distance is not the whole story.** Far regions already get later promised dates, and most late orders are in the Southeast.
+
+### Multi-item orders: a distinct problem
+![Share of 1–2 star reviews on on-time orders: 7.5% for one item, 21.0% for several items from one seller, 46.9% from several sellers](docs/img/03_bad_reviews_by_order_type.png)
+
+*Takeaway: even on time, multi-item orders review far worse, and 79% of their sampled complaints (AI-labelled) are about missing or partial delivery.*
+
+### Reviews, sellers and retention
 - **The review gap survives controls.** Late orders get 52.8 points more 1–2 star reviews than comparable on-time orders (95% CI 51.8 to 53.8).
 - **Most bad reviews are not about lateness.** About two thirds come from orders that arrived on time.
-- **Multi-item orders are a distinct problem.** On time, they get 1–2 stars 21.0% of the time with one seller and 46.9% with several, against 7.5% for one item.
 - **Seller lateness persists only weakly; missed handovers persist strongly** (21.7% vs 6.4% the next year).
 - **Good first orders go with only slightly higher repeat** (+0.23 points; significant at 90 days, not at 180).
 
@@ -111,6 +128,12 @@ Developed on Windows with Python 3.14.
    .venv\Scripts\python -m unittest discover tests
    ```
    The tests use a fake model and a temporary database, so they run without Ollama or the data. Set `ANALYST_MODEL` to change model.
+
+**Optional: redraw the charts.** The images are committed, so this is not needed to read the project. `charts.py` needs matplotlib, which is left out of `requirements.txt` because Windows application control may block it.
+```powershell
+.venv\Scripts\python -m pip install matplotlib
+.venv\Scripts\python charts.py
+```
 
 ## How this was built
 Built with Claude Code. I made the product calls, such as the north star, definitions, priorities and test choices. The AI wrote the analysis code and drafted the documents, made the remaining design calls near the end, labelled the review comments, and wrote the AI analyst's test questions. The working rules it followed are in [CLAUDE.md](CLAUDE.md).
